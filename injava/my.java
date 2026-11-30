@@ -290,3 +290,39 @@ class Solution {
         return ans;
     }
 }
+
+//close strings
+import java.util.Arrays;
+
+class Solution {
+    public boolean closeStrings(String word1, String word2) {
+        // Quick exit if lengths don't match
+        if (word1.length() != word2.length()) {
+            return false;
+        }
+
+        int[] freq1 = new int[26];
+        int[] freq2 = new int[26];
+
+        // Count occurrences of each character
+        for (char c : word1.toCharArray()) {
+            freq1[c - 'a']++;
+        }
+        for (char c : word2.toCharArray()) {
+            freq2[c - 'a']++;
+        }
+
+        // Check 1: Both words must have the exact same unique characters
+        for (int i = 0; i < 26; i++) {
+            if ((freq1[i] == 0) != (freq2[i] == 0)) {
+                return false;
+            }
+        }
+
+        // Check 2: Sort both frequency arrays and compare
+        Arrays.sort(freq1);
+        Arrays.sort(freq2);
+
+        return Arrays.equals(freq1, freq2);
+    }
+}
