@@ -320,5 +320,17 @@ class Solution(object):
                 sorted(count_word1.values()) == sorted(count_word2.values())
             )
             
+#for more faster approach:
+from collections import Counter
+class Solution(object):
+    def closeStrings(self, word1, word2):
+        if len(word1)!=len(word2):
+            return False
+        count_word1=dict(Counter(word1))
+        count_word2=dict(Counter(word2))
+        return  (set(count_word1.keys()) == set(count_word2.keys()) and
+                sorted(count_word1.values()) == sorted(count_word2.values())
+            )
+            
      
         
