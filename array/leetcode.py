@@ -537,3 +537,15 @@ class Solution(object):
                     break
 
         return dp[n]
+
+
+#Distribute candies
+class Solution(object):
+    def distributeCandies(self, candyType):
+        candies=set(candyType)
+        m=len(candies)
+        n=(len(candyType))/2
+        if n<=m:
+            return n
+        else:
+            return m
