@@ -326,3 +326,20 @@ class Solution {
         return Arrays.equals(freq1, freq2);
     }
 }
+
+//distribute candies
+class Solution {
+    public int distributeCandies(int[] candyType) {
+        
+        Set<Integer> candies = new HashSet<>();
+
+        for (int candy : candyType) {
+            candies.add(candy);
+        }
+
+        int m = candies.size();
+        int n = candyType.length / 2;
+
+        return Math.min(m, n);
+    }
+}
