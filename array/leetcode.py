@@ -549,3 +549,23 @@ class Solution(object):
             return n
         else:
             return m
+
+#arraychange
+
+class Solution(object):
+    def arrayChange(self, nums, operations):
+        pos = {}
+
+        for i in range(len(nums)):
+            pos[nums[i]] = i
+
+        for a, b in operations:
+            idx = pos[a]
+            nums[idx] = b
+
+            pos[b] = idx
+            del pos[a]
+
+        return nums
+
+        
