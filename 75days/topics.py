@@ -664,3 +664,14 @@ class Solution(object):
                 ans.append(num)
 
         return ans
+
+#pivotIndex
+class Solution(object):
+    def pivotIndex(self, nums):
+        left_sum, right_sum=0, sum(nums)
+        for idx, ele in enumerate(nums):
+            right_sum-=ele
+            if right_sum==left_sum:
+                return idx
+            left_sum+=ele
+        return -1
