@@ -675,3 +675,25 @@ class Solution(object):
                 return idx
             left_sum+=ele
         return -1
+
+#longestConsecutive
+class Solution:
+    def longestConsecutive(self, nums):
+        if not nums:
+            return 0
+
+        nums.sort()
+        count, maxi = 1, 1
+
+        for i in range(1, len(nums)):
+            if nums[i] == nums[i-1]:
+                continue
+
+            elif nums[i] == nums[i-1] + 1:
+                count += 1
+
+            else:
+                maxi = max(count, maxi)
+                count = 1
+
+        return max(count, maxi)
