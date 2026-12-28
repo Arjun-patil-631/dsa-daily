@@ -697,3 +697,13 @@ class Solution:
                 count = 1
 
         return max(count, maxi)
+
+#topkelements
+class Solution:
+    def topKFrequent(self, nums, k):
+        # Your code goes here
+        freq={}
+        for num in nums:
+            freq[num]=freq.get(num, 0)+1
+        arr = sorted(freq, key=lambda x: freq[x], reverse=True)
+        return arr[:k]
